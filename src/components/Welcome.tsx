@@ -11,7 +11,7 @@ const FONT_WEIGHTS: FontWeightType = {
 const renderText = (text: string, className: string, baseWeight: number = 400) => {
   return [...text].map((char, i) => (
     <span key={i} className={className} style={{ fontVariationSettings: `'wght' ${baseWeight}` }}>
-      {char === '' ? '\u00A0' : char}
+      {char}
     </span>
   ));
 };
@@ -77,7 +77,9 @@ const Welcome = () => {
   return (
     <>
       <section className="text-gray-200 flex flex-col justify-center items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none max-sm:h-screen max-sm:w-full max-sm:px-10">
-        <h1 ref={titleRef}>{renderText('portfolio', 'text-9xl max-sm:text-7xl italic ', 100)}</h1>
+        <h1 ref={titleRef} aria-label="portfolio">
+          {renderText('portfolio', 'text-9xl max-sm:text-7xl italic ', 100)}
+        </h1>
         <p
           ref={subtitleRef}
           className="text-[16px] text-center text-gray-200 mt-7 break-keep overflow-wrap-anywhere"
@@ -92,9 +94,11 @@ const Welcome = () => {
 
       {/* 모바일 경고 팝업 */}
       {showMobileWarning && (
-        <div className="lg:hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+        <div className="lg:hidden fixed inset-0 z-[100001] flex items-center justify-center bg-black/50">
           <div className="bg-white rounded-xl p-6 shadow-2xl max-w-sm mx-4 text-center relative">
             <button
+              type="button"
+              aria-label="닫기"
               onClick={() => setShowMobileWarning(false)}
               className="absolute top-2 right-2 text-gray-400 hover:text-gray-600 text-xl cursor-pointer"
             >

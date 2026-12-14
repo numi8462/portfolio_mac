@@ -29,7 +29,7 @@ const Image = () => {
           <img
             src={data.imageUrl}
             alt={data.name}
-            className="max-w-full max-h-full object-contain rounded-lg"
+            className="max-w-full max-h-[calc(100vh-320px)] object-contain rounded-lg"
           />
         ) : (
           <p className="text-sm text-gray-500">No image available.</p>

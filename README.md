@@ -9,7 +9,7 @@
 - **Finder**: 프로젝트 파일을 탐색하는 듯한 인터페이스
 - **Dock**: 맥 스타일의 Dock 앱 실행바
 - **Window System**: 드래그 가능한 창 시스템
-- **반응형 디자인**: 데스크탑 최적화
+- **데스크탑 최적화**: 데스크탑 화면 기준으로 설계
 
 ## 사용 기술
 
@@ -23,7 +23,6 @@
 ## 스크린샷
 
 <img width="2554" height="1258" alt="image" src="https://github.com/user-attachments/assets/75dda580-6dad-4525-a3d7-ec983ba331a3" />
-
 
 ## 배포 주소
 

@@ -30,8 +30,7 @@ export const useWindowStore = create<WindowStore, [['zustand/immer', never]]>(
         const win = state.windows[windowKey];
         if (!win) return;
         win.isOpen = false;
-        win.zIndex = INITIAL_Z_INDEX;
-        win.data = null;
+        win.zIndex = INITIAL_Z_INDEX; // data는 닫는 애니메이션 동안 유지
       }),
     focusWindow: (windowKey) =>
       set((state) => {

@@ -1,7 +1,11 @@
 export const techStack = [
   {
+    category: 'Language',
+    items: ['JavaScript', 'TypeScript', 'Java'],
+  },
+  {
     category: 'Frontend',
-    items: ['React.js', 'Next.js', 'TypeScript'],
+    items: ['React.js', 'Next.js', 'React Native'],
   },
   {
     category: 'Styling',
@@ -9,7 +13,7 @@ export const techStack = [
   },
   {
     category: 'Database',
-    items: ['Supabase'],
+    items: ['Supabase', 'PostgreSQL'],
   },
   {
     category: 'Dev Tools',
@@ -90,12 +94,12 @@ const WORK_LOCATION = {
         },
         {
           id: 4,
-          name: '어기다냥.png',
+          name: '어디가냥.png',
           icon: '/images/image.png',
           kind: 'file',
           fileType: 'img',
           position: 'top-52 right-80',
-          imageUrl: '/images/project-1.png',
+          imageUrl: '/images/project-1.webp',
         },
       ],
     },
@@ -173,7 +177,7 @@ const WORK_LOCATION = {
           kind: 'file',
           fileType: 'img',
           position: 'top-52 right-80',
-          imageUrl: '/images/project-3.png',
+          imageUrl: '/images/project-3.webp',
         },
         {
           id: 4,
@@ -182,7 +186,7 @@ const WORK_LOCATION = {
           kind: 'file',
           fileType: 'img',
           position: 'top-52 right-30',
-          imageUrl: '/images/project-3-1.png',
+          imageUrl: '/images/project-3-1.webp',
         },
       ],
     },
@@ -335,7 +339,7 @@ const TRASH_LOCATION = {
       kind: 'file',
       fileType: 'img',
       position: 'top-10 left-10',
-      imageUrl: '/images/trash-1.png',
+      imageUrl: '/images/trash-1.webp',
     },
     {
       id: 2,

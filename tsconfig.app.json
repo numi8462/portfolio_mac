@@ -5,7 +5,6 @@
       "@components/*": ["src/components/*"],
       "@constants/*": ["src/constants/*"],
       "@store/*": ["src/store/*"],
-      "@hoc/*": ["src/hoc/*"],
       "@windows/*": ["src/components/windows/*"]
     },
 

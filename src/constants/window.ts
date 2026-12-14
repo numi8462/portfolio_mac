@@ -1,6 +1,6 @@
 import type { WindowKey, WindowState } from 'src/types/types';
 
-export const INITIAL_Z_INDEX = 1000;
+export const INITIAL_Z_INDEX = 10;
 
 export const WINDOW_CONFIG: Record<WindowKey, WindowState> = {
   finder: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },

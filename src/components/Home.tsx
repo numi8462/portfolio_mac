@@ -1,3 +1,4 @@
+import { keyboardClick } from '@components/common/keyboardClick';
 import { locations } from '@constants/index';
 import { useGSAP } from '@gsap/react';
 import { useLocationStore } from '@store/location';
@@ -29,6 +30,7 @@ const Home = () => {
             key={project.id}
             className={clsx('group folder', project.windowPosition)}
             onClick={() => handleOpenProjectFinder(project)}
+            {...keyboardClick}
           >
             <img src="/images/folder.png" alt={project.name} />
             <p>{project.name}</p>

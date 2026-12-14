@@ -3,6 +3,7 @@ import WindowWrapper from '@components/common/WindowWrapper';
 import { locations } from '@constants/index';
 import { useLocationStore } from '@store/location';
 import { useWindowStore } from '@store/window';
+import { keyboardClick } from '@components/common/keyboardClick';
 import clsx from 'clsx';
 import { Search } from 'lucide-react';
 import type { WindowKey } from 'src/types/types';
@@ -41,7 +42,7 @@ const Finder = () => {
       'href' in item &&
       typeof item.href === 'string'
     )
-      return window.open(item.href, '_blank');
+      return window.open(item.href, '_blank', 'noopener,noreferrer');
 
     // txt, img 파일은 해당 윈도우로 열기
     if (hasFileType(item) && item.fileType !== 'fig' && item.fileType !== 'url') {
@@ -55,7 +56,8 @@ const Finder = () => {
       <li
         key={item.id}
         onClick={() => setActiveLocation(item)}
-        className={clsx(item.id === activeLocation.id ? 'active' : 'not-active:')}
+        {...keyboardClick}
+        className={clsx(item.id === activeLocation.id ? 'active' : 'not-active')}
       >
         <img src={item.icon} alt={item.name} className="w-4" />
         <p className="text-sm font-medium truncate">{item.name}</p>
@@ -84,7 +86,12 @@ const Finder = () => {
 
         <ul className="content">
           {activeLocation?.children.map((item) => (
-            <li key={item.id} className={item.position} onClick={() => openItem(item)}>
+            <li
+              key={item.id}
+              className={item.position}
+              onClick={() => openItem(item)}
+              {...keyboardClick}
+            >
               <img src={item.icon} alt={item.name} />
               <p>{item.name}</p>
             </li>

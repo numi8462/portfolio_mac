@@ -1,16 +1,10 @@
 import WindowControls from '@components/common/WindowControls';
 import WindowWrapper from '@components/common/WindowWrapper';
 import { ChevronLeft, ChevronRight, Download } from 'lucide-react';
-import { useState } from 'react';
-import { Document, Page, pdfjs } from 'react-pdf';
+import { lazy, Suspense, useState } from 'react';
 
-import 'react-pdf/dist/Page/AnnotationLayer.css';
-import 'react-pdf/dist/Page/TextLayer.css';
-
-pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-  'pdfjs-dist/build/pdf.worker.min.mjs',
-  import.meta.url
-).toString();
+const ResumeViewer = lazy(() => import('./ResumeViewer'));
+const RESUME_FILE = '/files/resume.pdf';
 
 const Resume = () => {
   const [numPages, setNumPages] = useState(0);
@@ -22,15 +16,15 @@ const Resume = () => {
         <WindowControls target="resume" />
         <h2>이력서.pdf</h2>
 
-        <a href="files/resume.pdf" download className="cursor-pointer" title="이력서 다운로드">
+        <a href={RESUME_FILE} download className="cursor-pointer" title="이력서 다운로드">
           <Download className="icon" />
         </a>
       </div>
 
       <div className="overflow-y-auto" style={{ maxHeight: 'calc(100vh - 240px)' }}>
-        <Document file="files/resume.pdf" onLoadSuccess={({ numPages }) => setNumPages(numPages)}>
-          <Page pageNumber={currentPage} renderTextLayer renderAnnotationLayer />
-        </Document>
+        <Suspense fallback={<p className="p-10 text-sm text-gray-500">Loading PDF...</p>}>
+          <ResumeViewer file={RESUME_FILE} pageNumber={currentPage} onLoad={setNumPages} />
+        </Suspense>
       </div>
 
       {numPages > 0 && (

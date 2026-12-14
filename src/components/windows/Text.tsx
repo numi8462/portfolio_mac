@@ -18,23 +18,30 @@ interface TextItem {
 const Text = () => {
   const { windows } = useWindowStore();
   const data = windows.txtfile?.data as TextItem | null;
-  const [markdown, setMarkdown] = useState<string>('');
+  const [loaded, setLoaded] = useState({ url: '', text: '' });
+  const mdFile = data?.mdFile;
+  // 현재 파일의 내용일 때만 보여준다
+  const markdown = mdFile && loaded.url === mdFile ? loaded.text : '';
+  const isLoading = Boolean(mdFile) && loaded.url !== mdFile;
 
   useEffect(() => {
-    // Clear markdown when switching to a file without mdFile
-    if (!data?.mdFile) {
-      setMarkdown('');
-      return;
-    }
+    if (!mdFile) return;
 
-    if (data?.mdFile) {
-      setMarkdown(''); // Clear previous content before fetching new
-      fetch(data.mdFile)
-        .then((res) => res.text())
-        .then((text) => setMarkdown(text))
-        .catch(() => setMarkdown('Failed to load markdown file.'));
-    }
-  }, [data]);
+    const controller = new AbortController();
+
+    fetch(mdFile, { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error(`${res.status} ${mdFile}`);
+        return res.text();
+      })
+      .then((text) => setLoaded({ url: mdFile, text }))
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        setLoaded({ url: mdFile, text: 'Failed to load markdown file.' });
+      });
+
+    return () => controller.abort();
+  }, [mdFile]);
 
   return (
     <>
@@ -43,7 +50,7 @@ const Text = () => {
         <h2>{data?.name || 'Text File'}</h2>
       </div>
 
-      <div className="bg-white p-4 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 120px)' }}>
+      <div className="bg-white p-4 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 200px)' }}>
         {data?.image && (
           <img
             src={data.image}
@@ -98,7 +105,9 @@ const Text = () => {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-gray-500">No content available.</p>
+          <p className="text-sm text-gray-500">
+            {isLoading ? 'Loading...' : 'No content available.'}
+          </p>
         )}
       </div>
     </>

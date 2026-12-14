@@ -65,7 +65,7 @@ const Dock = () => {
     };
   }, []);
 
-  const toogleApp = (app: DockApp) => {
+  const toggleApp = (app: DockApp) => {
     // 쓰레기통은 finder를 열고 쓰레기통 위치로 이동
     if (app.id === 'trash') {
       openWindow('finder');
@@ -75,24 +75,22 @@ const Dock = () => {
 
     if (!app.canOpen) return;
 
-    const window = windows[app.id];
+    const target = windows[app.id];
 
-    if (!window) {
+    if (!target) {
       console.error(`해당 앱의 윈도우를 찾을 수 없습니다: ${app.id}`);
       return;
     }
 
-    if (window.isOpen) {
+    if (target.isOpen) {
       closeWindow(app.id);
     } else {
       openWindow(app.id);
     }
-
-    console.log(window);
   };
 
   return (
-    <section className="absolute bottom-5 left-1/2 -translate-x-1/2 z-50 select-none">
+    <section className="absolute bottom-5 left-1/2 -translate-x-1/2 z-[100000] select-none">
       <div
         ref={dockRef}
         className="bg-white/20 backdrop-blur-md justify-between rounded-2xl p-1.5 flex items-end gap-1.5"
@@ -107,7 +105,7 @@ const Dock = () => {
               data-tooltip-content={app.name}
               data-tooltip-delay-show={150}
               disabled={!app.canOpen}
-              onClick={() => toogleApp(app)}
+              onClick={() => toggleApp(app)}
             >
               <img
                 src={`/images/${app.icon}`}
